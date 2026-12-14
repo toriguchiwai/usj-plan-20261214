@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>USJ 12/14 プラン表</title>
+<meta name="claude:search" content="ユニバーサル・スタジオ・ジャパンを1日で回るための、時間順のプラン表。朝の雨から夜のクリスマスショーまで、時間帯ごとの行き先・ショーの時刻・食べ歩き・持ち物を、イラスト付きのカードで並べている。今の時間のカードに印が付き、持ち物はチェックできる。テーマパークの行程表、旅のしおり。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf6,#1a0c11);--ink:light-dark(#2a1418,#f7ede8);--mut:light-dark(#6f565a,#c7b0ad);--card:light-dark(#ffffff,#281419);--line:light-dark(#efdcd4,#42252d);--red:light-dark(#a3122a,#ff8496);--rain:light-dark(#e7f0f6,#17232c);--rainline:light-dark(#c9dbe7,#2b3e4b);--deep:#7d0d20;--night:#24122a;--gold:#f0b43c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto}
+header{background:var(--deep);color:#fff6ef;padding:clamp(20px,4vw,40px) max(5vw,16px) 0}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800}
+.sub{margin:0 0 14px;color:#ffd9c9;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.13);border-radius:99px;padding:4px 12px;font-size:14px}
+.hero{display:block;width:100%;height:auto;border-radius:18px 18px 0 0}
+.hero text{font-family:inherit;font-weight:800}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:880px;margin:0 auto;padding:8px max(5vw,16px);overflow-x:auto}
+nav a,nav button{flex:none;font:inherit;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+nav button{background:var(--gold);color:#2a1418;border-color:var(--gold)}
+nav button[hidden]{display:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+h2{font-size:clamp(26px,5vw,34px);line-height:1.1;margin:0 0 18px;font-weight:800}
+.lead{margin:-8px 0 18px;color:var(--mut)}
+ol.tl{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.c{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;position:relative}
+.c.wet{background:var(--rain);border-color:var(--rainline)}
+.c svg{width:84px;height:84px;display:block;border-radius:16px}
+.tm{font-weight:800;color:var(--red);font-size:15px}
+.c h3{margin:2px 0 6px;font-size:19px;line-height:1.3}
+.c ul{margin:0;padding-left:1.1em}
+.c li{margin:3px 0}
+.alt{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:0 9px;border-radius:99px;margin-left:8px;background:#2f5f80;color:#fff;vertical-align:1px}
+.c.now{outline:3px solid var(--gold);outline-offset:3px}
+.c.now::before{content:"いまここ";position:absolute;top:-12px;right:14px;background:var(--gold);color:#2a1418;font-size:13px;font-weight:800;padding:1px 10px;border-radius:99px}
+.c.past{opacity:.5}
+.pic{display:none;grid-column:1/-1;margin:-14px -14px 2px;position:relative}
+.pic img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:18px 18px 0 0}
+.cap{position:absolute;right:8px;bottom:6px;font-size:12px;color:#fff;background:rgba(0,0,0,.5);padding:0 6px;border-radius:6px}
+.c.hasph{grid-template-columns:minmax(0,1fr)}.c.hasph .pic{display:block}.c.hasph>svg{display:none}
+.lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lk a{font-size:14px;font-weight:700;color:var(--red);border:1px solid var(--line);border-radius:99px;padding:6px 12px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center;background:var(--bg)}
+.wide{display:none;position:relative;margin:0 0 18px}.wide.ok{display:block}
+.wide img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:16px}
+.hph{display:none;position:relative}.hph img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:18px 18px 0 0}
+header.ph .hph{display:block}header.ph .hero{display:none}
+#shows{background:var(--night);color:#f7ede8}
+#shows .lead{color:#cdb7c9}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14);align-items:center}
+.sh b{font-size:17px}
+.sh .x{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.sh .x span{background:rgba(255,255,255,.12);border-radius:8px;padding:1px 8px;font-weight:700;font-size:15px}
+.sh.hot .x span{background:var(--gold);color:#24122a}
+.sh small{display:block;color:#cdb7c9;font-size:13px}
+@media(max-width:560px){.sh{grid-template-columns:minmax(0,1fr)}.sh .x{justify-content:flex-start}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.f b{display:block;color:var(--red)}
+.ck{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:52px;cursor:pointer;font-weight:700}
+.ck input{width:24px;height:24px;accent-color:#a3122a;flex:none}
+.ck:has(input:checked) span{text-decoration:line-through;color:var(--mut)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:14px}
+.note p{margin:4px 0}
+.note b{color:var(--red)}
+footer{padding:20px max(5vw,16px) 40px;color:var(--mut);font-size:14px}
+footer a{color:var(--red)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>USJ 12/14 プラン表</h1>
+  <p class="sub">12月14日（月）・9:00〜21:00・朝は10:30ごろまで雨</p>
+  <ul class="chips"><li>雨の間にニンテンドー</li><li>雨上がりにジュラシック</li><li>14:00 パレード</li><li>夜はクリスマスショー</li></ul>
+  <div class="hph"><img id="hp" alt="冬イベントの様子" referrerpolicy="no-referrer" src="https://www.usj.co.jp/contentdata/usj/ja/jp/files/images/gds-images/usj-gds-christmas-2026-v2-a.jpg"><span class="cap">写真：USJ公式サイト</span></div>
+  <svg class="hero" viewBox="0 0 800 400" role="img" aria-label="雨の朝から晴れ、夜のクリスマスまでの1日の流れ">
+   <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7f909e"/><stop offset=".3" stop-color="#b3c2cc"/><stop offset=".48" stop-color="#f8d790"/><stop offset=".64" stop-color="#ef9a6c"/><stop offset=".8" stop-color="#5a2f5e"/><stop offset="1" stop-color="#1e1030"/></linearGradient>
+    <linearGradient id="hill" x1="0" x2="1"><stop offset="0" stop-color="#93a3ae"/><stop offset=".5" stop-color="#e3b48a"/><stop offset="1" stop-color="#43264f"/></linearGradient>
+   </defs>
+   <rect width="800" height="400" fill="url(#sky)"/>
+   <circle cx="410" cy="92" r="58" fill="#ffe7a8" opacity=".35"/><circle cx="410" cy="92" r="34" fill="#ffd36b"/>
+   <g fill="#fff"><circle cx="600" cy="40" r="2"/><circle cx="650" cy="90" r="1.6"/><circle cx="700" cy="30" r="2"/><circle cx="770" cy="110" r="1.6"/><circle cx="560" cy="110" r="1.3"/><circle cx="690" cy="140" r="1.3"/></g>
+   <path d="M752 44a26 26 0 1 0 18 44 22 22 0 1 1-18-44z" fill="#f6e3a1"/>
+   <g fill="#e8eef2"><ellipse cx="90" cy="70" rx="70" ry="26"/><ellipse cx="150" cy="52" rx="56" ry="30"/><ellipse cx="220" cy="74" rx="62" ry="24"/></g>
+   <g fill="#cfd9e0"><ellipse cx="120" cy="88" rx="90" ry="14"/><ellipse cx="230" cy="90" rx="60" ry="10"/></g>
+   <g stroke="#eef3f6" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M40 120l-8 22M90 112l-8 22M140 124l-8 22M190 114l-8 22M240 122l-8 22M60 170l-8 22M120 162l-8 22M175 172l-8 22M230 166l-8 22M270 150l-8 22"/></g>
+   <path d="M0 300q120-40 240-10t260-20 300 10v120H0z" fill="url(#hill)" opacity=".55"/>
+   <g>
+    <path d="M40 232l100-48 100 48z" fill="#8e1a2c"/><path d="M40 232l100-48v48z" fill="#6e1322"/>
+    <rect x="52" y="232" width="176" height="100" fill="#eadfd3"/><rect x="52" y="232" width="70" height="100" fill="#d6c9bb"/>
+    <g fill="#ffd36b"><rect x="70" y="252" width="26" height="22" rx="4"/><rect x="128" y="252" width="26" height="22" rx="4"/><rect x="186" y="252" width="26" height="22" rx="4"/></g>
+    <path d="M118 332v-38a22 22 0 0 1 44 0v38z" fill="#5a3a2c"/>
+   </g>
+   <g stroke="#6b5a66" stroke-width="5"><path d="M300 332V230M350 332V176M400 332V258M500 332V258"/></g>
+   <path d="M262 332c30 0 46-170 88-160s40 130 80 130" fill="none" stroke="#a3122a" stroke-width="9" stroke-linecap="round"/>
+   <circle cx="470" cy="262" r="50" fill="none" stroke="#a3122a" stroke-width="8"/>
+   <path d="M430 302c40 0 60 30 120 30" fill="none" stroke="#a3122a" stroke-width="9" stroke-linecap="round"/>
+   <rect x="336" y="160" width="34" height="16" rx="5" fill="#f0b43c" transform="rotate(-8 353 168)"/>
+   <g>
+    <rect x="566" y="236" width="24" height="96" fill="#3a2650"/><rect x="606" y="196" width="30" height="136" fill="#3a2650"/><rect x="652" y="246" width="24" height="86" fill="#3a2650"/><rect x="580" y="270" width="90" height="62" fill="#3a2650"/>
+    <path d="M562 236l16-40 16 40z" fill="#2a1b3e"/><path d="M602 196l19-52 19 52z" fill="#2a1b3e"/><path d="M648 246l16-36 16 36z" fill="#2a1b3e"/>
+    <path d="M570 216l8-20 8 20q-8-4-16 0z" fill="#fff"/><path d="M611 170l10-26 10 26q-10-4-20 0z" fill="#fff"/><path d="M656 228l8-18 8 18q-8-4-16 0z" fill="#fff"/>
+    <g fill="#ffd36b"><rect x="615" y="220" width="10" height="14" rx="5"/><rect x="572" y="258" width="8" height="12" rx="4"/><rect x="658" y="268" width="8" height="12" rx="4"/><rect x="598" y="288" width="8" height="12" rx="4"/><rect x="636" y="288" width="8" height="12" rx="4"/></g>
+   </g>
+   <g>
+    <path d="M740 150l-44 70h16l-30 52h20l-30 60h136l-30-60h20l-30-52h16z" fill="#1f6b4a"/>
+    <path d="M740 150l-44 70h16l-30 52h20l-30 60h68z" fill="#185a3d"/>
+    <path d="M740 134l4.4 9 10 1.4-7.2 7 1.7 9.8-8.9-4.7-8.9 4.7 1.7-9.8-7.2-7 10-1.4z" fill="#f0b43c"/>
+    <g fill="#f0b43c"><circle cx="726" cy="206" r="4"/><circle cx="754" cy="198" r="4"/><circle cx="716" cy="252" r="4"/><circle cx="762" cy="246" r="4"/><circle cx="740" cy="230" r="4"/><circle cx="700" cy="306" r="4"/><circle cx="780" cy="300" r="4"/><circle cx="740" cy="290" r="4"/></g>
+    <g fill="#ff6b7f"><circle cx="744" cy="176" r="3.6"/><circle cx="722" cy="286" r="3.6"/><circle cx="764" cy="278" r="3.6"/><circle cx="732" cy="216" r="3.6"/></g>
+   </g>
+   <rect y="332" width="800" height="68" fill="#2a1726"/>
+   <path d="M40 356H770" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
+   <g fill="#f0b43c"><circle cx="80" cy="356" r="7"/><circle cx="300" cy="356" r="7"/><circle cx="470" cy="356" r="7"/><circle cx="620" cy="356" r="7"/><circle cx="740" cy="356" r="7"/></g>
+   <g fill="#fff6ef" font-size="20" text-anchor="middle"><text x="80" y="388">9:00 雨</text><text x="300" y="388">10:30 雨上がり</text><text x="470" y="388">14:00 パレード</text><text x="620" y="388">17:30 ショー</text><text x="740" y="388">21:00</text></g>
+  </svg>
+ </div>
+</header>
+
+<nav><div class="scroll"><a href="#plan">プラン</a><a href="#shows">ショー時刻</a><a href="#food">食べ歩き</a><a href="#bring">持ち物</a><button id="go" type="button" hidden>いまここへ</button></div></nav>
+
+<section id="plan"><div class="wrap">
+ <h2>1日の流れ</h2>
+ <p class="lead">今の時間のカードには「いまここ」が付きます。</p>
+ <ol class="tl" id="tl"></ol>
+ <div class="note">
+  <p><b>今日は休止：</b>ウォーターワールド／スペース・ファンタジー・ザ・ライド／セサミストリート 4-D／シュレック 4-D</p>
+  <p><b>風に注意：</b>雨が止んでも、風が強いとフライング・ダイナソーやハリウッド・ドリームは止まることがあります。アプリで運営状況を確認。</p>
+  <p><b>エクスプレス・パスがあれば：</b>パスの時間を軸にして、空いた時間にこの表を当てはめる。</p>
+ </div>
+</div></section>
+
+<section id="shows"><div class="wrap">
+ <h2>今日のショー時刻</h2>
+ <p class="lead">金色はクリスマスと夜の目玉です。</p>
+ <div class="wide"><img alt="ライト・アップ・ザ・ナイト" referrerpolicy="no-referrer" src="https://www.usj.co.jp/contentdata/usj/ja/jp/files/images/gds-images/usj-gds-christmas-2026-joy-of-lights-a.jpg"><span class="cap">ジョイ・オブ・ライツ／写真：USJ公式サイト</span></div>
+ <div id="sh"></div>
+</div></section>
+
+<section id="food"><div class="wrap">
+ <h2>冬限定の食べ歩き</h2>
+ <p class="lead">ユニバーサル・フード・フェスティバル（1/17まで）のメニューから。</p>
+ <div class="wide"><img alt="ユニバーサル・フード・フェスティバル" referrerpolicy="no-referrer" src="https://www.usj.co.jp/contentdata/usj/ja/jp/files/images/gds-images/usj-gds-christmas-2026-food-festival-a.jpg"><span class="cap">写真：USJ公式サイト</span></div>
+ <div class="grid" id="fd"></div>
+</div></section>
+
+<section id="bring"><div class="wrap">
+ <h2>持ち物チェック</h2>
+ <div class="grid" id="br"></div>
+</div></section>
+
+<footer><div class="wrap">
+ 12/14の朝に公式サイトで確認した内容です。当日の変更は公式アプリで確認してください。<br>
+ 写真はUSJ公式サイトの画像を、公式サイトから直接表示しています（コピーはしていません）。写真が出ない環境ではイラストを表示し、各カードの公式リンクから写真を見られます。<br>
+ 出典：<a href="https://www.usj.co.jp/web/ja/jp/attractions/show-and-attraction-schedule?date=2026-12-14">ショー＆アトラクション・スケジュール</a>／<a href="https://www.usj.co.jp/web/ja/jp/park-guide/schedule/attraction-closure">休止情報</a>／<a href="https://www.usj.co.jp/web/ja/jp/events/christmas-2026/universal-holiday-wonders/food-festival">フード・フェスティバル</a>
+</div></footer>
+
+<script>
+{
+const IMG={
+rain:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#c9dbe6"/><g fill="#fff"><circle cx="36" cy="30" r="12"/><circle cx="52" cy="24" r="15"/><circle cx="67" cy="31" r="11"/><rect x="30" y="29" width="44" height="13" rx="6.5"/></g><g stroke="#3f7aa3" stroke-width="3" stroke-linecap="round"><path d="M28 50l-3 8M44 47l-3 8M72 48l-3 8M84 62l-3 8M18 66l-3 8"/></g><path d="M50 56c-10 0-15 9-17 34h34c-2-25-7-34-17-34z" fill="#f2c230"/><path d="M50 56c-10 0-15 9-17 34h10c1-20 3-30 7-34z" fill="#d9a816"/><circle cx="50" cy="61" r="9" fill="#e5b21f"/><circle cx="50" cy="63" r="5.5" fill="#f5d5b5"/></svg>`,
+phone:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f4dde1"/><ellipse cx="53" cy="90" rx="22" ry="4" fill="#d9b9bf"/><rect x="31" y="12" width="40" height="76" rx="9" fill="#2b2326"/><rect x="35" y="20" width="32" height="60" rx="4" fill="#fff"/><rect x="39" y="30" width="24" height="16" rx="3" fill="#a3122a"/><circle cx="39" cy="38" r="2.5" fill="#fff"/><circle cx="63" cy="38" r="2.5" fill="#fff"/><rect x="44" y="35" width="14" height="2.5" rx="1" fill="#ffd9c9"/><rect x="44" y="40" width="10" height="2.5" rx="1" fill="#ffd9c9"/><rect x="39" y="52" width="24" height="3" rx="1.5" fill="#ddd"/><rect x="39" y="58" width="18" height="3" rx="1.5" fill="#ddd"/><circle cx="59" cy="70" r="7" fill="#1d8a5a"/><path d="M55.5 70l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+kart:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#cfdde8"/><g stroke="#5b8db0" stroke-width="2.5" stroke-linecap="round"><path d="M12 8l-3 8M30 4l-3 8M74 6l-3 8M92 10l-3 8"/></g><path d="M8 40L50 16l42 24z" fill="#b3263b"/><path d="M8 40L50 16v24z" fill="#8e1a2c"/><rect x="16" y="40" width="68" height="48" fill="#fff4e6"/><rect x="16" y="40" width="68" height="6" fill="#e9d6c2"/><path d="M30 70h34c4 0 7 3 7 7H24c0-4 2-7 6-7z" fill="#f0b43c"/><path d="M38 70l4-9h10l3 9z" fill="#d99a22"/><circle cx="47" cy="58" r="5.5" fill="#2f5f80"/><rect x="44" y="57" width="7" height="3" rx="1.5" fill="#bfe0f5"/><circle cx="31" cy="79" r="6" fill="#2b2326"/><circle cx="63" cy="79" r="6" fill="#2b2326"/><circle cx="31" cy="79" r="2.5" fill="#999"/><circle cx="63" cy="79" r="2.5" fill="#999"/></svg>`,
+dino:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#fbe7b8"/><circle cx="80" cy="22" r="11" fill="#f6b93b"/><g fill="none" stroke-width="5"><path d="M6 96a44 44 0 0 1 88 0" stroke="#e8505b"/><path d="M12 96a38 38 0 0 1 76 0" stroke="#f6b93b"/><path d="M18 96a32 32 0 0 1 64 0" stroke="#5fb37a"/><path d="M24 96a26 26 0 0 1 52 0" stroke="#4a86c5"/></g><path d="M10 44l32 4 6-6 5 6 35-6-27 11-8 10-6-10z" fill="#5b3a2e"/><path d="M48 42l-4-9 12 6z" fill="#5b3a2e"/><path d="M52 44l10-2-8 4z" fill="#5b3a2e"/></svg>`,
+plate:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f7e2cf"/><ellipse cx="46" cy="64" rx="38" ry="24" fill="#d9bfa6"/><ellipse cx="46" cy="60" rx="38" ry="24" fill="#fff"/><ellipse cx="46" cy="60" rx="28" ry="16" fill="#f3ece4"/><path d="M30 62c0-10 12-14 20-9 6 4 4 13-4 15-8 2-16 1-16-6z" fill="#b8692f"/><path d="M48 56l12-8" stroke="#f1e3cf" stroke-width="5" stroke-linecap="round"/><circle cx="62" cy="47" r="3.5" fill="#f1e3cf"/><circle cx="60" cy="66" r="4" fill="#5fb37a"/><circle cx="54" cy="70" r="3" fill="#e8505b"/><rect x="72" y="18" width="16" height="20" rx="3" fill="#a3122a"/><path d="M88 23h3a4 4 0 0 1 0 9h-3" fill="none" stroke="#a3122a" stroke-width="2.5"/><path d="M76 8c0 3 3 3 3 6M82 8c0 3 3 3 3 6" stroke="#c9a89b" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+castle:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#dfe9f2"/><g fill="#fff"><circle cx="15" cy="20" r="2"/><circle cx="86" cy="14" r="2"/><circle cx="76" cy="34" r="1.6"/><circle cx="14" cy="44" r="1.6"/></g><g fill="#7b7f8c"><rect x="22" y="44" width="12" height="42"/><rect x="44" y="30" width="14" height="56"/><rect x="66" y="48" width="12" height="38"/><rect x="30" y="60" width="40" height="26"/></g><g fill="#5d6170"><rect x="22" y="44" width="5" height="42"/><rect x="44" y="30" width="5" height="56"/><rect x="66" y="48" width="5" height="38"/></g><g fill="#3d4a6b"><path d="M20 44l8-18 8 18z"/><path d="M42 30l9-22 9 22z"/><path d="M64 48l8-16 8 16z"/></g><g fill="#fff"><path d="M24 36l4-10 4 10q-4-2-8 0z"/><path d="M46 18l5-10 5 10q-5-2-10 0z"/><path d="M68 40l4-8 4 8q-4-2-8 0z"/></g><g fill="#ffd36b"><rect x="48" y="42" width="5" height="7" rx="2.5"/><rect x="26" y="56" width="4" height="6" rx="2"/><rect x="69" y="60" width="4" height="6" rx="2"/></g><path d="M44 86v-10a6 6 0 0 1 12 0v10z" fill="#3a2a22"/><path d="M0 84q50-8 100 0v16H0z" fill="#fff"/></svg>`,
+parade:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#ffe3e9"/><g stroke="#b98a92" stroke-width="1"><path d="M28 45q2 12-4 26M50 38q-2 14 2 32M72 47q2 12-2 23"/></g><ellipse cx="28" cy="32" rx="11" ry="13" fill="#e8505b"/><ellipse cx="50" cy="24" rx="12" ry="14" fill="#f0b43c"/><ellipse cx="72" cy="34" rx="11" ry="13" fill="#4a86c5"/><g fill="#fff" opacity=".6"><ellipse cx="24" cy="27" rx="3" ry="4"/><ellipse cx="46" cy="18" rx="3" ry="4"/><ellipse cx="68" cy="29" rx="3" ry="4"/></g><rect x="14" y="70" width="72" height="16" rx="6" fill="#a3122a"/><rect x="14" y="70" width="72" height="5" rx="2.5" fill="#c9283f"/><circle cx="28" cy="88" r="5" fill="#2b2326"/><circle cx="72" cy="88" r="5" fill="#2b2326"/><g fill="#5fb37a"><rect x="8" y="12" width="5" height="5" transform="rotate(20 10 14)"/><rect x="86" y="14" width="5" height="5" transform="rotate(-20 88 16)"/></g><g fill="#f0b43c"><rect x="88" y="54" width="5" height="5"/><rect x="6" y="56" width="5" height="5"/></g></svg>`,
+coaster:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#ffe9d6"/><path d="M0 100V84h100v16z" fill="#e8c9ad"/><g stroke="#8d7f7a" stroke-width="2.5"><path d="M30 84V34M52 84V60M80 84V58"/></g><path d="M4 84c10 0 14-52 28-52s14 46 26 46" fill="none" stroke="#a3122a" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="62" r="16" fill="none" stroke="#a3122a" stroke-width="4.5"/><path d="M58 78c14 0 22 6 40 6" fill="none" stroke="#a3122a" stroke-width="5" stroke-linecap="round"/><rect x="22" y="24" width="18" height="9" rx="3" fill="#f0b43c" transform="rotate(-6 31 28)"/><circle cx="27" cy="22" r="3" fill="#2f5f80"/><circle cx="35" cy="21" r="3" fill="#e8505b"/></svg>`,
+tree:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#24122a"/><g fill="#fff" opacity=".8"><circle cx="14" cy="16" r="1.4"/><circle cx="86" cy="12" r="1.4"/><circle cx="90" cy="40" r="1"/><circle cx="10" cy="50" r="1"/></g><path d="M50 16L26 50h10L20 72h13L16 90h68L67 72h13L64 50h10z" fill="#1f6b4a"/><path d="M50 16L26 50h10L20 72h13L16 90h34z" fill="#185a3d"/><rect x="45" y="89" width="10" height="9" fill="#6b3d22"/><path d="M50 5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L50 18.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z" fill="#f0b43c"/><g fill="#f0b43c"><circle cx="40" cy="44" r="2.4"/><circle cx="58" cy="40" r="2.4"/><circle cx="34" cy="66" r="2.4"/><circle cx="62" cy="64" r="2.4"/><circle cx="48" cy="56" r="2.4"/><circle cx="28" cy="85" r="2.4"/><circle cx="72" cy="84" r="2.4"/><circle cx="50" cy="80" r="2.4"/></g><g fill="#ff6b7f"><circle cx="52" cy="30" r="2.2"/><circle cx="42" cy="78" r="2.2"/><circle cx="64" cy="76" r="2.2"/><circle cx="36" cy="54" r="2.2"/></g></svg>`,
+dinner:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3a1820"/><ellipse cx="50" cy="86" rx="40" ry="7" fill="#5a2a33"/><circle cx="50" cy="36" r="16" fill="#f0b43c" opacity=".18"/><rect x="44" y="44" width="12" height="40" rx="2" fill="#fff4e6"/><path d="M50 28c-5 6-5 12 0 14 5-2 5-8 0-14z" fill="#f0b43c"/><g fill="none" stroke="#f3e6e0" stroke-width="2.5"><path d="M16 46h16c0 12-4 18-8 18s-8-6-8-18zM24 64v18M18 82h12"/><path d="M68 46h16c0 12-4 18-8 18s-8-6-8-18zM76 64v18M70 82h12"/></g><path d="M17.5 52h13c-1 7-3 10-6.5 10s-5.5-3-6.5-10z" fill="#a3122a"/><path d="M69.5 52h13c-1 7-3 10-6.5 10s-5.5-3-6.5-10z" fill="#a3122a"/></svg>`,
+night:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#160d26"/><path d="M51 0L14 100h74z" fill="#8f6ad9" opacity=".2"/><g fill="#fff"><circle cx="12" cy="14" r="1.3"/><circle cx="88" cy="22" r="1.3"/><circle cx="28" cy="8" r="1"/><circle cx="76" cy="6" r="1"/></g><g fill="#2e2550"><rect x="22" y="46" width="12" height="44"/><rect x="44" y="32" width="14" height="58"/><rect x="66" y="50" width="12" height="40"/><rect x="30" y="62" width="40" height="28"/></g><g fill="#1e1838"><path d="M20 46l8-18 8 18z"/><path d="M42 32l9-22 9 22z"/><path d="M64 50l8-16 8 16z"/></g><g fill="#c7a6ff"><rect x="48" y="44" width="5" height="7" rx="2.5"/><rect x="26" y="58" width="4" height="6" rx="2"/><rect x="69" y="62" width="4" height="6" rx="2"/><rect x="38" y="70" width="4" height="6" rx="2"/><rect x="58" y="70" width="4" height="6" rx="2"/></g><g fill="#f0b43c"><path d="M18 30l1.5 3.5 3.5 1.5-3.5 1.5L18 40l-1.5-3.5L13 35l3.5-1.5z"/><path d="M82 36l1.2 2.8 2.8 1.2-2.8 1.2L82 44l-1.2-2.8-2.8-1.2 2.8-1.2z"/></g><path d="M0 90h100v10H0z" fill="#0e0819"/></svg>`,
+bag:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2a1530"/><path d="M80 12a12 12 0 1 0 9 21 10 10 0 1 1-9-21z" fill="#f6e3a1"/><g fill="#fff" opacity=".7"><circle cx="16" cy="18" r="1.3"/><circle cx="54" cy="10" r="1"/></g><path d="M38 40v-6a12 12 0 0 1 24 0v6" fill="none" stroke="#f0b43c" stroke-width="3"/><path d="M26 40h48l-4 50H30z" fill="#a3122a"/><path d="M26 40h48l-1 9H27z" fill="#c9283f"/><path d="M50 56l3.5 7.2 7.9 1.1-5.7 5.6 1.3 7.9L50 74.1l-7 3.7 1.3-7.9-5.7-5.6 7.9-1.1z" fill="#f0b43c"/></svg>`
+};
+const B=[
+{s:420,e:540,t:'〜9:00',h:'入場前のしたく',w:1,img:'rain',li:['ポンチョ2人分は<b>パークの外のコンビニ</b>で（中は高くて混む）','公式アプリに<b>チケット2人分</b>を片方のスマホでまとめて登録','開門が早まることがあるので、早めにゲートへ']},
+{s:540,e:550,t:'9:00 入場したらすぐ',h:'アプリで整理券を取る',img:'phone',li:['<b>ニンテンドーエリアの入場整理券</b>（出ていれば最優先）','<b>バイオハザード ザ・ダイブ</b>のe整理券（12/27まで・怖い系）','<b>フリーレン</b>と<b>キノピオ・カフェ</b>は整理券が要るか確認'],alt:'整理券は入場してからでないと取れません。2人とも入場していれば、1人が2人分まとめて取れます。'},
+{s:550,e:630,t:'9:00〜10:30',h:'雨の間にニンテンドー',w:1,img:'kart',li:['<b>マリオカート</b>（屋内）→ <b>ヨッシー</b> → <b>ドンキーのトロッコ</b>（止まっていたら後回し）','<b>ミニオン・ハチャメチャ・ライド</b>（屋内）','おやつ：アカこうらのカルツォーネ（ヨッシー・スナック・アイランド）'],alt:'ニンテンドーの整理券が遅い時間しか取れなければ、先にハリポタ（屋内）へ。屋外ショーは雨で中止になりやすい。'},
+{s:630,e:690,t:'10:30〜11:30',h:'雨上がりはジュラシックへ',img:'dino',li:['<b>ザ・フライング・ダイナソー</b>：止まっていたら<b>再開直後</b>が狙い目','<b>ジュラシック・パーク・ザ・ライド</b>：どうせ濡れるので今のうちに'],alt:'座席は濡れているので、ポンチョは着たままで。'},
+{s:690,e:735,t:'11:30',h:'早めのお昼',img:'plate',li:['<b>三本の箒</b>：冬限定のホリデー・プレート（ローストチキン）','または <b>ディスカバリー・レストラン</b>：クランベリーのチキンバーガー＋チリペッパー・ホットチョコ']},
+{s:735,e:820,t:'12:15〜13:40',h:'ハリー・ポッターエリア',img:'castle',li:['<b>フォービドゥン・ジャーニー</b> → <b>ヒッポグリフ</b>','<b>ホグワーツ・キャッスルウォーク</b>（18:00まで）','雪化粧のホグズミード村で写真・バタービール']},
+{s:820,e:870,t:'14:00',h:'NO LIMIT! パレード',img:'parade',li:['25周年の特別版','ルートはアプリのマップで確認して、<b>20〜30分前</b>に場所取り']},
+{s:870,e:1020,t:'14:30〜17:00',h:'好きなものを2〜3個',img:'coaster',li:['<b>ハリウッド・ドリーム</b>（後ろ向きのバックドロップも）','<b>ジョーズ</b>（昼は17:30まで）／コナン 4-D（18:25まで）／セーラームーン 4-D／貞子の呪い／バイオハザード（整理券の時間に）','ショー：ウィキッド 15:45・16:45／モンスター・ライブ 14:45・16:30']},
+{s:1020,e:1090,t:'17:00〜18:10',h:'クリスマスの夜のショー',img:'tree',li:['ニューヨークエリアの<b>グラマシーパーク</b>で、17:00頃から場所取り','<b>17:30 ライト・アップ・ザ・ナイト</b>（約30分）','<b>18:00 ジョイ・オブ・ライツ</b>（約10分・9年ぶりの復活）'],alt:'2回目は19:30・20:00。ホグワーツを先にするならこちら。'},
+{s:1090,e:1155,t:'18:15',h:'夕ごはん',img:'dinner',li:['特別に：<b>パークサイド・グリル</b>のホリデー・コース（17:00〜。当日の優先案内は店頭で9:00から受付）','かわいく：<b>スタジオ・スターズ・レストラン</b>（ホリデー衣装のキャラが18:10・20:10に来店）','ピザなら：<b>ルイズ N.Y. ピザパーラー</b>（エビのアメリケーヌソースのピッツァ）']},
+{s:1155,e:1200,t:'19:15〜',h:'夜のハリポタ',img:'night',li:['<b>ホグワーツ・マジカル・ナイト</b>（18:00からくり返し上演）','夜のホグズミード村を散歩']},
+{s:1200,e:1260,t:'20:00〜21:00',h:'夜のジョーズとお土産',img:'bag',li:['<b>ジョーズ ～レッド・アラート～</b>（18:00からの夜だけの版）','お土産を買って <b>21:00 閉園</b>']}
+];
+const U='https://www.usj.co.jp/contentdata/usj/ja/jp/files/images/gds-images/usj-gds-';
+const W='https://www.usj.co.jp/web/ja/jp/';
+const PH={
+2:['mario-kart-koopas-challenge-2024-a.jpg','マリオカート',[['マリオカート','attractions/mario-kart-koopas-challenge'],['ヨッシー','attractions/yoshis-adventure'],['ドンキー','attractions/donkey-kong-country-ride'],['ミニオン','attractions/despicable-me-minion-mayhem']]],
+3:['the-flying-dinosaur-a.jpg','ザ・フライング・ダイナソー',[['フライング・ダイナソー','attractions/the-flying-dinosaur'],['ジュラシック・パーク','attractions/jurassic-park-the-ride']]],
+4:['three-broomsticks-a.jpg','三本の箒',[['三本の箒','restaurants/three-broomsticks'],['ディスカバリー','restaurants/discovery-restaurant']]],
+5:['harry-potter-and-the-forbidden-journey-a.jpg','フォービドゥン・ジャーニー',[['フォービドゥン・ジャーニー','attractions/harry-potter-and-the-forbidden-journey'],['ヒッポグリフ','attractions/flight-of-the-hippogriff'],['キャッスルウォーク','events/the-wizarding-world-of-harry-potter/castle-walk']]],
+6:['christmas-2026-v2-b.jpg','冬イベント',[['冬イベント','events/christmas-2026/universal-holiday-wonders']]],
+7:['hollywood-dream-the-ride-a.jpg','ハリウッド・ドリーム',[['ハリウッド・ドリーム','attractions/hollywood-dream-the-ride'],['バックドロップ','attractions/hollywood-dream-the-ride-backdrop'],['ジョーズ','attractions/jaws']]],
+8:['christmas-2026-light-up-the-night-v2-a.jpg','ライト・アップ・ザ・ナイト',[['ライト・アップ・ザ・ナイト','events/christmas-2026/universal-holiday-wonders/light-up-the-night'],['ジョイ・オブ・ライツ','events/christmas-2026/universal-holiday-wonders/joy-of-lights']]],
+9:['park-side-grille-a.jpg','パークサイド・グリル',[['パークサイド・グリル','restaurants/park-side-grille'],['スタジオ・スターズ','restaurants/studio-stars-restaurant'],['ルイズ','restaurants/louies-ny-pizza-parlor']]],
+10:['the-wizarding-world-of-harry-potter-v2-a.jpg','ハリー・ポッターエリア',[['ハリポタエリア','areas/the-wizarding-world-of-harry-potter']]],
+11:['jaws-b.jpg','ジョーズ',[['ジョーズ','attractions/jaws']]]
+};
+const SH=[
+['NO LIMIT! パレード','25周年の特別版',['14:00'],1],
+['ライト・アップ・ザ・ナイト','グラマシーパーク・約30分',['17:30','19:30'],1],
+['ジョイ・オブ・ライツ','グラマシーパーク・約10分',['18:00','20:00'],1],
+['ホグワーツ・マジカル・ナイト','お城の投影ショー',['18:00〜くり返し'],1],
+['スタジオ・スターズ キャラ来店','ホリデー衣装',['18:10','20:10'],0],
+['ウィキッド ～オズの魔女たち～','',['10:25','11:30','13:05','15:45','16:45'],0],
+['ユニバーサル・モンスター・ライブ','',['13:00','14:45','16:30','18:15','20:00'],0],
+['アルティメット・ブルース・バッシュ','',['15:10','16:45','18:25','20:25'],0]
+];
+const FD=[
+['ユニバーサル・マーケット','フードフェスの会場。チュリトス・ホットドッグ・温かい飲みもの（昼も夜も）'],
+['マリオ・カフェ＆ストア','スーパースター・ポップコーン・ミルクティー'],
+['ミニオン・ハッピー・キッチン','サンタ・ミニオンまん（カニクリーム）'],
+['ハリウッド・ドリーム前のカートなど','ホリデー・チュリトス（バニラキャラメル）'],
+['ワーフカフェ','ボブのホワイトチョコドリンク／ホット・バタード・ラム（お酒）'],
+['ボードウォーク・スナック','ガンボスープ・クラムチャウダー／ホット・トディー（お酒）'],
+['ビバリーヒルズ・ブランジェリー','ホリデー・フード・パスポート（3枚3,500円／6枚6,800円・ビンゴの景品付き）']
+];
+const BR=['ポンチョ 2枚','スマホ用のジップ袋','カイロ','替えの靴下','モバイルバッテリー','アプリにチケット2人分を登録'];
+
+const tl=document.getElementById('tl');
+tl.innerHTML=B.map((b,i)=>{const p=PH[i];return `<li class="c${b.w?' wet':''}" id="b${i}" data-s="${b.s}" data-e="${b.e}">${p?`<div class="pic"><img alt="${p[1]}" referrerpolicy="no-referrer" src="${U+p[0]}"><span class="cap">${p[1]}／写真：USJ公式サイト</span></div>`:''}${IMG[b.img]}<div><div class="tm">${b.t}${b.w?'<span class="pill">雨</span>':''}</div><h3>${b.h}</h3><ul>${b.li.map(x=>`<li>${x}</li>`).join('')}</ul>${b.alt?`<p class="alt">${b.alt}</p>`:''}${p?`<div class="lk">${p[2].map(x=>`<a href="${W+x[1]}" target="_blank" rel="noopener">${x[0]}（公式写真）</a>`).join('')}</div>`:''}</div></li>`}).join('');
+const ok=(im,f)=>{if(!im)return;const g=()=>{if(im.naturalWidth)f()};im.addEventListener('load',g);im.addEventListener('error',()=>im.remove());if(im.complete)g()};
+for(const im of tl.querySelectorAll('.pic img'))ok(im,()=>im.closest('.c').classList.add('hasph'));
+for(const im of document.querySelectorAll('.wide img'))ok(im,()=>im.parentNode.classList.add('ok'));
+ok(document.getElementById('hp'),()=>document.querySelector('header').classList.add('ph'));
+document.getElementById('sh').innerHTML=SH.map(s=>`<div class="sh${s[3]?' hot':''}"><div><b>${s[0]}</b>${s[1]?`<small>${s[1]}</small>`:''}</div><div class="x">${s[2].map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
+document.getElementById('fd').innerHTML=FD.map(f=>`<div class="f"><b>${f[0]}</b>${f[1]}</div>`).join('');
+
+const K='usj1214-bring';
+let st={};
+try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const br=document.getElementById('br');
+br.innerHTML=BR.map((x,i)=>`<label class="ck"><input type="checkbox" id="k${i}"${st[i]?' checked':''}><span>${x}</span></label>`).join('');
+br.addEventListener('change',e=>{st[e.target.id.slice(1)]=e.target.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(_){}});
+
+const go=document.getElementById('go');
+const nowMin=()=>{const d=new Date();return d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===14?d.getHours()*60+d.getMinutes():-1};
+const mark=()=>{const m=nowMin();let cur=null;for(const c of tl.children){const s=+c.dataset.s,e=+c.dataset.e,on=m>=s&&m<e;c.classList.toggle('now',on);c.classList.toggle('past',m>=e);if(on)cur=c}go.hidden=!cur;return cur};
+go.addEventListener('click',()=>{const c=mark();if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
+mark();
+setInterval(mark,60000);
+}
+</script>
+</body>
+</html>
